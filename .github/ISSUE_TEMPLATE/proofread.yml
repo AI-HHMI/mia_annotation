@@ -8,7 +8,7 @@ body:
       **How this form works**
       1. Go through the steps below in order (Step 1, Step 2, ...). A step marked (optional) can be left empty; the others must be filled before you can submit. The grey text in a box shows the exact format to use.
       2. Submit. The automation reads your answers as written, so please keep the formats (for example `Z[start:end], Y[start:end], X[start:end]`).
-      3. Then use comments as before: ask for the Paintera files, and when the work is done the annotator replies `Exported to <folder path>` and says `final` or `snapshot`.
+      3. Then use comments as before: ask for the Paintera files, and when the work is done the annotator replies with `/export final <folder path>` or `/export snapshot <folder path>` (a snapshot is a copy while the work goes on).
       Questions about a field: ask in the comments or tag @dchen116.
       The title becomes the name of the final label: `<dataset>_<crop>_manual_gt-<class>-final` (for example `exm-drosophila-flyliconn-FlyID49-2ndgel-DUP-BIS-40XW005-20260625_crop-001_manual_gt-neuron-final`).
 
@@ -118,7 +118,17 @@ body:
     label: Step 15. Tasks (optional)
     value: |
       1) Proofread every voxel inside the bbox. Voxels outside the bbox do not need to be proofread.
+- type: textarea
+  id: related_data
+  attributes:
+    label: Step 16. Related issues, links and why (optional)
+    description: |
+      Data or issues this one is related to, one per line: the issue, a link, and why it is related (a sibling acquisition, the source dataset of this crop, the same sample imaged again, a replacement for an older one). Leave any part empty.
+      Format of a line: issue | link | why
+    placeholder: |
+      mia_pretraining#440 | https://fileglancer.int.janelia.org/browse/groups_miaai_miaai/lmd-v0.0.1/data/exm-drosophila-rubinlab-Valentina-iSIM-Hari-101626 | same lab, imaged three days earlier
+      mia_annotation#31 | | sibling annotation of that dataset
 - type: markdown
   attributes:
     value: |
-      **Next:** ask for the Paintera files in a comment ("could you please provide @user with the Paintera formatted labels for the BBoxes?"). When the work is done, the annotator replies with `Exported to <folder path>` and says `final` or `snapshot`.
+      **Next:** ask for the Paintera files in a comment ("could you please provide @user with the Paintera formatted labels for the BBoxes?"). When the work is done, the annotator replies with `/export final <folder path>` or `/export snapshot <folder path>` (a snapshot is a copy while the work goes on).
