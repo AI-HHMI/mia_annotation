@@ -8,7 +8,7 @@ body:
       **How this form works**
       1. Go through the steps below in order (Step 1, Step 2, ...). A step marked (optional) can be left empty; the others must be filled before you can submit. The grey text in a box shows the exact format to use.
       2. Submit. The automation reads your answers as written, so please keep the formats (for example `Z[start:end], Y[start:end], X[start:end]`).
-      3. Then the automation answers with a Neuroglancer link of the box. When the annotation is done, the annotator replies `Exported to <folder path>` and says `final` or `snapshot`.
+      3. Then the automation answers with a Neuroglancer link of the box. When the annotation is done, the annotator replies with `/export final <folder path>` or `/export snapshot <folder path>` (a snapshot is a copy while the work goes on).
       Questions about a field: ask in the comments or tag @dchen116.
 
       **One label (one timepoint) per issue.** If the same dataset needs another timepoint, open a new issue for it.
@@ -100,7 +100,17 @@ body:
   attributes:
     label: Step 12. Notes (optional)
     description: Anything about the data (how it was made, what to look for).
+- type: textarea
+  id: related_data
+  attributes:
+    label: Step 13. Related issues, links and why (optional)
+    description: |
+      Data or issues this one is related to, one per line: the issue, a link, and why it is related (a sibling acquisition, the source dataset of this crop, the same sample imaged again, a replacement for an older one). Leave any part empty.
+      Format of a line: issue | link | why
+    placeholder: |
+      mia_pretraining#440 | https://fileglancer.int.janelia.org/browse/groups_miaai_miaai/lmd-v0.0.1/data/exm-drosophila-rubinlab-Valentina-iSIM-Hari-101626 | same lab, imaged three days earlier
+      mia_annotation#31 | | sibling annotation of that dataset
 - type: markdown
   attributes:
     value: |
-      **Next:** the automation answers with a Neuroglancer link for the box. When the work is done, the annotator replies with `Exported to <folder path>` and says `final` or `snapshot`.
+      **Next:** the automation answers with a Neuroglancer link for the box. When the work is done, the annotator replies with `/export final <folder path>` or `/export snapshot <folder path>` (a snapshot is a copy while the work goes on).
